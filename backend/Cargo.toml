@@ -1,0 +1,31 @@
+[package]
+name = "assistant_backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rusqlite = { version = "0.30", features = ["bundled", "chrono"] }
+chrono = "0.4"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+ring = "0.17"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+notify = "6.1"
+warp = "0.3"
+tauri = { version = "1.5", features = ["http-api"] }
+axum = "0.7"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+
+# AI/ML
+llama-cpp-rs = "0.2"  # For llama.cpp bindings
+ort = "1.16"  # ONNX Runtime for embeddings
+
+# Voice
+cpal = "0.18"  # Audio input/output
+
+[dev-dependencies]
+mockall = "0.12"
